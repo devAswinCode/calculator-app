@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphism Calculator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+        }
+
+        .calculator {
+            background-color: #e0e5ec;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+            width: 320px;
+        }
+
+        .screen {
+            width: 100%;
+            height: 80px;
+            border: none;
+            background-color: #e0e5ec;
+            border-radius: 15px;
+            box-shadow: inset 6px 6px 10px 0 rgba(163,177,198, 0.6), inset -6px -6px 10px 0 rgba(255,255,255, 0.5);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-align: right;
+            padding: 0 20px;
+            color: #4d4d4d;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .btn {
+            height: 60px;
+            border: none;
+            border-radius: 15px;
+            background-color: #e0e5ec;
+            box-shadow: 6px 6px 10px 0 rgba(163,177,198, 0.6), -6px -6px 10px 0 rgba(255,255,255, 0.5);
+            font-size: 1.5rem;
+            color: #4d4d4d;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn:active {
+            box-shadow: inset 4px 4px 6px 0 rgba(163,177,198, 0.6), inset -4px -4px 6px 0 rgba(255,255,255, 0.5);
+        }
+
+        .operator { color: #ff6b6b; font-weight: 500; }
+        .equal { background-color: #ff6b6b; color: white; box-shadow: 4px 4px 8px 0 rgba(255, 107, 107, 0.4); }
+        .equal:active { box-shadow: inset 4px 4px 8px 0 rgba(200, 50, 50, 0.4); }
+        .span-2 { grid-column: span 2; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" class="screen" id="screen" readonly>
+        <div class="buttons">
+            <div class="btn operator" onclick="clearScreen()">C</div>
+            <div class="btn operator" onclick="append('/')">&divide;</div>
+            <div class="btn operator" onclick="append('*')">&times;</div>
+            <div class="btn operator" onclick="append('-')">&minus;</div>
+            
+            <div class="btn" onclick="append('7')">7</div>
+            <div class="btn" onclick="append('8')">8</div>
+            <div class="btn" onclick="append('9')">9</div>
+            <div class="btn operator" style="grid-row: span 2; height: 100%;" onclick="append('+')">+</div>
+            
+            <div class="btn" onclick="append('4')">4</div>
+            <div class="btn" onclick="append('5')">5</div>
+            <div class="btn" onclick="append('6')">6</div>
+            
+            <div class="btn" onclick="append('1')">1</div>
+            <div class="btn" onclick="append('2')">2</div>
+            <div class="btn" onclick="append('3')">3</div>
+            <div class="btn equal" style="grid-row: span 2; height: 100%;" onclick="calculate()">=</div>
+            
+            <div class="btn span-2" onclick="append('0')">0</div>
+            <div class="btn" onclick="append('.')">.</div>
+        </div>
+    </div>
+
+    <script>
+        const screen = document.getElementById('screen');
+        
+        function append(val) {
+            if(screen.value === 'Error') screen.value = '';
+            screen.value += val;
+        }
+        
+        function clearScreen() {
+            screen.value = '';
+        }
+        
+        function calculate() {
+            try {
+                // Warning: eval is used for simplicity in this frontend calculator
+                screen.value = eval(screen.value) || '';
+            } catch (e) {
+                screen.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
